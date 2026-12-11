@@ -223,3 +223,49 @@ a.s-video:hover .s-play { transform: scale(1.06); }
   .s-cta-band { flex-direction: column; align-items: stretch; padding-top: 40px; padding-bottom: 48px; }
   .s-cta-band p { font-size: 17px; }
 }
+
+/* ---- /new variant (content proposal, Dec 2026) ----
+   Palette from the proposal: #392B27 chocolate, #91ABB9 blue, #F7F4EE cream,
+   #DCE7EB light blue, #292D30 graphite. */
+.s-app--new {
+  --m-ink: #292d30;
+  --m-choc: #392b27;
+  --m-tint: #dce7eb;
+  --m-band: #91abb9;
+  --m-white: #f7f4ee;
+  --m-cream: #f7f4ee;
+  --m-line: color-mix(in srgb, #292d30 18%, transparent);
+}
+.s-sec--dark { background: var(--m-choc); color: var(--m-white); }
+.s-app .s-sec--dark a:not(.s-btn) { color: var(--m-white); }
+.s-sec--dark .s-kicker { color: #c3d3dc; }
+.s-app .s-btn--light { background: var(--m-white); color: var(--m-choc); }
+.s-app .s-btn--light:hover { background: var(--m-tint); color: var(--m-choc); }
+.s-display { font-size: 44px; line-height: 1.1; max-width: 900px; text-wrap: balance; }
+.s-grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.s-dl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: baseline; }
+.s-dl dt { font-weight: 700; font-size: 19px; }
+.s-dl dd { margin: 0; font-size: 17px; }
+.s-step { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 20px; align-items: center; text-decoration: none; }
+.s-app a.s-step { color: inherit; }
+.s-app a.s-step:hover strong { text-decoration: underline; }
+.s-step .s-num { font-size: 15px; font-weight: 700; color: var(--m-blue); }
+.s-step strong { font-size: 22px; display: block; }
+.s-step .s-arrow { font-size: 22px; color: var(--m-blue); }
+.s-quote { font-size: 22px; line-height: 1.4; font-weight: 600; margin: 0; max-width: 680px; }
+.s-footer-new { padding-top: 40px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 14px; }
+.s-footer-new nav { display: flex; gap: 8px 22px; flex-wrap: wrap; font-size: 15px; }
+.s-app .s-footer-new nav a { color: var(--m-ink); text-decoration: none; }
+.s-app .s-footer-new nav a:hover { text-decoration: underline; }
+
+@media (max-width: 860px) {
+  .s-display { font-size: 30px; }
+  .s-grid4 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .s-dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .s-dl dd { margin-bottom: 14px; }
+  .s-step { grid-template-columns: 40px minmax(0, 1fr); }
+  .s-step .s-arrow { display: none; }
+  .s-step strong { font-size: 19px; }
+  .s-quote { font-size: 19px; }
+}
+.s-card > .s-tag { align-self: flex-start; }

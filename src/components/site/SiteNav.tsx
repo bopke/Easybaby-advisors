@@ -13,12 +13,14 @@ const LINKS = [
   { label: "Kontakt", href: "#" },
 ];
 
-export function SiteNav() {
+export type NavLink = { label: string; href: string };
+
+export function SiteNav({ links: items = LINKS, homeHref = "/" }: { links?: NavLink[]; homeHref?: string } = {}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   const isActive = (href: string) => href !== "#" && (pathname === href || pathname.startsWith(href + "/"));
-  const links = LINKS.map((l) => (
+  const links = items.map((l) => (
     <Link key={l.label} href={l.href} className="s-navlink" aria-current={isActive(l.href) ? "page" : undefined}
       onClick={() => setOpen(false)}>
       {l.label}
@@ -27,7 +29,7 @@ export function SiteNav() {
 
   return (
     <nav className="s-nav s-wrap" aria-label="Główne menu">
-      <Link href="/" className="s-brand">
+      <Link href={homeHref} className="s-brand">
         <img src="/assets/easybaby-logo.png" alt="" />
         EasyBaby
       </Link>
