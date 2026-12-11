@@ -32,9 +32,7 @@ export function LevelPath({ current }: { current?: string }) {
         <li key={l.n} style={{ display: "flex" }}>
           <Link
             href={l.href}
-            className={
-              "s-level" + (l.n === current ? " s-level--current" : "") + (l.status === "Wkrótce" ? " s-level--soon" : "")
-            }
+            className={"s-level" + (l.n === current ? " s-level--current" : "")}
             style={{ flex: 1 }}
             aria-current={l.n === current ? "step" : undefined}
           >

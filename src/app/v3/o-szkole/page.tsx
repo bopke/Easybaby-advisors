@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Sample } from "@/components/site/blocks";
 import { V3Teacher } from "@/components/site/blocks-v3";
 import { DIRECTORY_PATH } from "@/lib/easybaby/advisors";
-import { V3_COURSES, v3CoursePath } from "@/lib/site/courses-v3";
+import { KNOWLEDGE_BASE_PATH, V3_COURSES, v3CoursePath } from "@/lib/site/courses-v3";
 
 export const metadata: Metadata = {
   title: "O szkole — EasyBaby",
@@ -66,24 +66,40 @@ export default function V3AboutPage() {
           <span className="s-kicker">Standardy edukacyjne</span>
           <h2 className="s-h2" style={{ marginTop: 10 }}>Wiedza. Doświadczenie. Odpowiedzialność.</h2>
         </div>
-        <div className="s-rules">
-          {STANDARDS.map((st) => (
-            <p key={st} style={{ fontSize: 19, fontWeight: 600 }}>{st}</p>
-          ))}
+        <div>
+          <div className="s-rules" style={{ marginBottom: 20 }}>
+            {STANDARDS.map((st) => (
+              <p key={st} style={{ fontSize: 19, fontWeight: 600 }}>{st}</p>
+            ))}
+          </div>
+          <a href={KNOWLEDGE_BASE_PATH} className="s-blue">Przejdź do bazy wiedzy →</a>
         </div>
       </section>
 
-      <section className="s-sec s-sec--tint">
+      <section id="spolecznosc" className="s-sec s-sec--tint" style={{ scrollMarginTop: "var(--staging-bar, 0px)" }}>
         <div className="s-wrap" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <span className="s-kicker">Społeczność EasyBaby</span>
           <h2 className="s-h2">Nie tylko szkolenia. Środowisko specjalistów.</h2>
           <p style={{ fontSize: 18, maxWidth: 720 }}>
-            Tworzymy interdyscyplinarną społeczność osób świadomie wspierających niemowlę i jego rodzinę. Pierwszym
-            krokiem jest lista specjalistów — trafiasz na nią po zaliczeniu kursu{" "}
-            <Link href={v3CoursePath(V3_COURSES[0].slug)}>{V3_COURSES[0].title}</Link>.
+            Tworzymy interdyscyplinarną społeczność osób świadomie wspierających niemowlę i jego rodzinę. Dołączasz do
+            niej po zaliczeniu kursu <Link href={v3CoursePath(V3_COURSES[0].slug)}>{V3_COURSES[0].title}</Link>.
           </p>
+          <div className="s-grid3" style={{ margin: "14px 0" }}>
+            <Link href={DIRECTORY_PATH} className="s-card" style={{ textDecoration: "none", color: "inherit" }}>
+              <strong>Lista specjalistów</strong>
+              <span>Rodzice znajdą Cię w swojej okolicy.</span>
+            </Link>
+            <div className="s-card">
+              <strong>Aktualizacje wiedzy</strong>
+              <span>Nowe badania i standardy, na bieżąco.</span>
+            </div>
+            <div className="s-card">
+              <strong>Wymiana doświadczeń</strong>
+              <span>Analiza przypadków w gronie specjalistów.</span>
+            </div>
+          </div>
           <div>
-            <Link href={DIRECTORY_PATH} className="s-btn s-btn--primary s-btn--md">Zobacz listę specjalistów</Link>
+            <a href="#" className="s-btn s-btn--primary s-btn--md">Poznaj społeczność EasyBaby</a>
           </div>
         </div>
       </section>

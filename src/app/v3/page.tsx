@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Sample, VideoTeaser } from "@/components/site/blocks";
 import { LevelPath, V3ParentBand, V3Teacher } from "@/components/site/blocks-v3";
-import { V3_COURSES, V3_PROFESSIONS, v3CoursePath } from "@/lib/site/courses-v3";
+import { DIRECTORY_PATH } from "@/lib/easybaby/advisors";
+import { COMMUNITY_PATH, KNOWLEDGE_BASE_PATH, V3_COURSES, V3_PROFESSIONS, v3CoursePath } from "@/lib/site/courses-v3";
 
 export const metadata: Metadata = {
   title: "EasyBaby — chustonoszenie jako kompetencja zawodowa",
@@ -29,7 +30,7 @@ export default function V3HomePage() {
             <Link href={freeHref} className="s-btn s-btn--primary">Rozpocznij bezpłatny kurs</Link>
             <Link href={previewHref} className="s-btn s-btn--outline">Obejrzyj fragment</Link>
           </div>
-          <span className="s-trust">Bezpłatnie · 30 minut · fragment bez zakładania konta</span>
+          <span className="s-trust">Bezpłatnie · 30 minut · test i certyfikat · fragment bez zakładania konta</span>
         </div>
         <div>
           <VideoTeaser href={previewHref} />
@@ -91,9 +92,8 @@ export default function V3HomePage() {
             <p style={{ fontSize: 17 }}>Kurs wprowadzający dla osób zawodowo pracujących z niemowlętami i ich rodzicami.</p>
             <ul className="s-checks">
               <li>30 minut, online, w dowolnym czasie</li>
-              <li>Test zaliczeniowy na końcu</li>
+              <li>Test zaliczeniowy i certyfikat</li>
               <li>Po zaliczeniu: wpis na listę specjalistów EasyBaby</li>
-              <li>Certyfikat ukończenia <Sample>do potwierdzenia</Sample></li>
             </ul>
             <div className="s-price">
               <strong>0 zł</strong>
@@ -109,12 +109,37 @@ export default function V3HomePage() {
         <V3Teacher />
       </section>
 
-      {/* 7. Zamknięcie */}
+      {/* 7. Co poza kursami? */}
+      <section className="s-sec s-sec--tint">
+        <div className="s-wrap">
+          <span className="s-kicker">Społeczność EasyBaby</span>
+          <h2 className="s-h2" style={{ margin: "10px 0 12px" }}>Nie tylko szkolenia. Środowisko specjalistów.</h2>
+          <p style={{ fontSize: 18, maxWidth: 720, marginBottom: 28 }}>
+            Interdyscyplinarna społeczność osób świadomie wspierających niemowlę i jego rodzinę.
+          </p>
+          <div className="s-grid3">
+            <Link href={DIRECTORY_PATH} className="s-card" style={{ textDecoration: "none", color: "inherit" }}>
+              <strong>Lista specjalistów</strong>
+              <span>Po zaliczeniu kursu rodzice znajdą Cię w swojej okolicy.</span>
+            </Link>
+            <a href={KNOWLEDGE_BASE_PATH} className="s-card" style={{ textDecoration: "none", color: "inherit" }}>
+              <strong>Baza wiedzy</strong>
+              <span>Badania, artykuły, standardy i analizy przypadków.</span>
+            </a>
+            <Link href={COMMUNITY_PATH} className="s-card" style={{ textDecoration: "none", color: "inherit" }}>
+              <strong>Wymiana doświadczeń</strong>
+              <span>Aktualizacje wiedzy i rozmowy o przypadkach w gronie specjalistów.</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Zamknięcie */}
       <section className="s-sec s-sec--dark">
         <div className="s-wrap s-cta-band" style={{ paddingTop: 16, paddingBottom: 16 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <h2 className="s-display">Nie tylko noś. Rozumiej.</h2>
-            <p style={{ fontSize: 19, maxWidth: 620 }}>Pierwszy krok zajmie 30 minut i nic nie kosztuje.</p>
+            <p style={{ fontSize: 19, maxWidth: 620 }}>Pierwszy krok zajmie 30 minut, nic nie kosztuje i kończy się certyfikatem.</p>
           </div>
           <Link href={freeHref} className="s-btn s-btn--light">Rozpocznij bezpłatny kurs</Link>
         </div>

@@ -108,10 +108,14 @@ export default function V3CoursesPage() {
             EasyBaby.
           </p>
           <div className="s-grid3">
-            {["Aktualizacje wiedzy", "Analiza przypadków", "Wymiana doświadczeń"].map((t) => (
+            {[
+              ["Aktualizacje wiedzy", "Nowe badania i standardy omawiane dla absolwentów."],
+              ["Analiza przypadków", "Praca na prawdziwych sytuacjach z gabinetu i domu."],
+              ["Wymiana doświadczeń", "Rozmowy w społeczności specjalistów EasyBaby."],
+            ].map(([t, d]) => (
               <div key={t} className="s-card s-card--line">
                 <strong>{t}</strong>
-                <Sample>forma do ustalenia · treść przykładowa</Sample>
+                <span>{d}</span>
               </div>
             ))}
           </div>

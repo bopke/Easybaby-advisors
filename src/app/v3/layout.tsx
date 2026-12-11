@@ -3,20 +3,21 @@ import Link from "next/link";
 import "@/components/site/site.css";
 import { SiteNav } from "@/components/site/SiteNav";
 import { DIRECTORY_PATH } from "@/lib/easybaby/advisors";
-import { V3_ABOUT_PATH, V3_BASE, V3_COURSES_PATH } from "@/lib/site/courses-v3";
+import { KNOWLEDGE_BASE_PATH, V3_ABOUT_PATH, V3_BASE, V3_COURSES_PATH } from "@/lib/site/courses-v3";
 
-// /v3: v2's copy and learning path, trimmed to v1's length. Only links to
-// pages that exist ("Baza wiedzy" waits until there is one).
+// /v3: v2's copy and learning path, trimmed to v1's length.
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 const NAV = [
   { label: "Szkolenia", href: V3_COURSES_PATH },
+  { label: "Baza wiedzy", href: KNOWLEDGE_BASE_PATH },
   { label: "O szkole", href: V3_ABOUT_PATH },
   { label: "Znajdź specjalistę", href: DIRECTORY_PATH },
 ];
 
 const FOOTER = [
   { label: "Szkolenia", href: V3_COURSES_PATH },
+  { label: "Baza wiedzy", href: KNOWLEDGE_BASE_PATH },
   { label: "O szkole", href: V3_ABOUT_PATH },
   { label: "Znajdź specjalistę", href: DIRECTORY_PATH },
   { label: "Kontakt", href: V3_ABOUT_PATH + "#kontakt" },

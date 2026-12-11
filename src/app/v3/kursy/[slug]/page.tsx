@@ -136,7 +136,7 @@ export default async function V3CoursePage({ params }: Props) {
           <div className="s-grid3">
             <div className="s-card" style={{ padding: 28, gap: 10 }}>
               <span className="s-kicker s-kicker--tight">Od razu</span>
-              <strong style={{ fontSize: 22, lineHeight: 1.2 }}>{isPart1 ? "Wpis na listę specjalistów EasyBaby" : "Certyfikat ukończenia"}</strong>
+              <strong style={{ fontSize: 22, lineHeight: 1.2 }}>{isPart1 ? "Certyfikat i wpis na listę specjalistów" : "Certyfikat ukończenia"}</strong>
               <span>
                 {isPart1
                   ? "Rodzice znajdą Cię jako specjalistę przyjaznego chustonoszeniu."

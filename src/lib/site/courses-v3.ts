@@ -1,7 +1,7 @@
-// /v3 variant: v2's copy and learning path at v1's length, honest about what
-// exists yet. Course copy is v2's, except part 2 keeps its confirmed name
-// (v2's "Eksperckie standardy" was a guess) and the certificate is flagged
-// until confirmed.
+// /v3 variant: v2's copy and learning path at v1's length. Course copy is
+// v2's, except part 2 keeps its confirmed name (v2's "Eksperckie standardy"
+// was a guess). Knowledge base, community, level 4 and the certificate all
+// exist at launch (confirmed Dec 2026).
 
 import type { Course } from "./courses";
 import { NEW_COURSES } from "./courses-v2";
@@ -14,18 +14,7 @@ export const v3CoursePath = (slug: string) => `${V3_COURSES_PATH}/${slug}`;
 const [free, part2] = NEW_COURSES;
 
 export const V3_COURSES: Course[] = [
-  {
-    ...free,
-    contents: "30 minut · online · test zaliczeniowy",
-    unlocks: "wpis na listę specjalistów EasyBaby",
-    // Certificate left out until confirmed it exists.
-    facts: free.facts.filter(([b]) => b !== "Certyfikat"),
-    faq: free.faq.map((f) =>
-      f.q === "Co daje zaliczenie testu?"
-        ? { ...f, a: "Wpis na listę specjalistów EasyBaby jako specjalista przyjazny chustonoszeniu. Razem z częścią 2 otwiera też zapisy na szkolenia praktyczne." }
-        : f,
-    ),
-  },
+  free,
   {
     ...part2,
     slug: "wstep-do-chustonoszenia-czesc-2",
@@ -41,7 +30,7 @@ export const getV3Course = (slug: string) => V3_COURSES.find((c) => c.slug === s
 export const V3_LEVELS = [
   {
     n: "01", name: "Poznaj", text: "Bezpłatny kurs wprowadzający: możliwości i ograniczenia chustonoszenia.",
-    status: "Bezpłatnie · 30 min", href: v3CoursePath(V3_COURSES[0].slug),
+    status: "Bezpłatnie · test i certyfikat", href: v3CoursePath(V3_COURSES[0].slug),
   },
   {
     n: "02", name: "Zrozum", text: "Eksperckie standardy: anatomia, biomechanika i bezpieczeństwo.",
@@ -53,7 +42,7 @@ export const V3_LEVELS = [
   },
   {
     n: "04", name: "Rozwijaj kompetencje", text: "Aktualizacje wiedzy, analiza przypadków i wymiana doświadczeń.",
-    status: "Wkrótce", href: V3_COURSES_PATH + "#rozwijaj",
+    status: "Dla absolwentów", href: V3_COURSES_PATH + "#rozwijaj",
   },
 ];
 
@@ -66,3 +55,6 @@ export const V3_PROFESSIONS = [
   ["Psycholodzy", "Bliskość, współregulacja i kompetencje rodzicielskie."],
   ["Opiekunowie niemowląt", "Bezpieczna pielęgnacja i noszenie."],
 ];
+
+export const KNOWLEDGE_BASE_PATH = "#"; // Baza wiedzy — not built in the mock-up yet.
+export const COMMUNITY_PATH = `${V3_ABOUT_PATH}#spolecznosc`;
