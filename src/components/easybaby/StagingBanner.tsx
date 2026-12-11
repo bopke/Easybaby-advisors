@@ -19,7 +19,7 @@ export function StagingBanner() {
       <div
         role="status"
         className="fixed inset-x-0 top-0 z-[100001] flex items-center justify-center bg-orange-500 px-4 text-center text-xs font-semibold uppercase tracking-wide text-white shadow"
-        style={{ height: BAR_HEIGHT }}
+        style={{ height: BAR_HEIGHT, fontFamily: "system-ui, sans-serif" }}
       >
         Środowisko testowe (staging) — to nie jest strona produkcyjna
       </div>

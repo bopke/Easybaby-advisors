@@ -38,10 +38,15 @@ Staging migrations: `npm run db:migrate:staging`.
 ```
 Browser
   │
-  ├─ Public site  (SSR + Server Actions, no login)
-  │    /            → map of Poland with per-voivodeship counts
-  │    /[woj]       → specialist list for a voivodeship
-  │                   (SSR first page, infinite scroll, search, sort)
+  ├─ New site  (redesign mock-up, static, src/app/(site) + src/components/site)
+  │    /                → home page
+  │    /kursy           → online course list
+  │    /kursy/[slug]    → course page (data in src/lib/site/courses.ts)
+  │
+  ├─ Specialist directory  (SSR + Server Actions, no login)
+  │    /specjalisci        → map of Poland with per-voivodeship counts
+  │    /specjalisci/[woj]  → specialist list for a voivodeship
+  │                          (SSR first page, infinite scroll, search, sort)
   │
   └─ Admin panel  (/admin, Google login gated by D1 allowlist)
        CRUD specialists · manage allowlist · upload photos
