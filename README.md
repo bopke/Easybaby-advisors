@@ -17,6 +17,11 @@ Work lands on `dev`, gets verified on staging, then is merged into `main` and de
 is fully separate (own Worker, database, bucket and secrets — set them with `npx wrangler secret put <NAME> --env staging`).
 Staging migrations: `npm run db:migrate:staging`.
 
+Staging is kept out of search engines: every response (pages and static files) carries
+`X-Robots-Tag: noindex, nofollow` plus a robots meta tag, and its `robots.txt` blocks every crawler except the
+ones that honour `noindex` (Google, Bing, Yandex, Apple). All of it keys off `NEXT_PUBLIC_APP_ENV=staging`, so
+production is unaffected.
+
 ---
 
 ## Tech stack

@@ -16,6 +16,8 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Specjaliści EasyBaby",
   description: "Lista aktywnych specjalistów EasyBaby — wybierz województwo i znajdź doradcę w swojej okolicy.",
+  // Staging must never be indexed (see also next.config.ts headers()).
+  ...(process.env.NEXT_PUBLIC_APP_ENV === "staging" && { robots: { index: false, follow: false } }),
 };
 
 export default function RootLayout({
