@@ -3,34 +3,31 @@ import Link from "next/link";
 import "@/components/site/site.css";
 import { SiteNav } from "@/components/site/SiteNav";
 import { DIRECTORY_PATH } from "@/lib/easybaby/advisors";
-import { NEW_BASE, NEW_COURSES_PATH } from "@/lib/site/courses-new";
+import { V3_ABOUT_PATH, V3_BASE, V3_COURSES_PATH } from "@/lib/site/courses-v3";
 
-// Variant of the new site with copy from the content proposal PDF
-// ("EasyBaby_landing_page_propozycja.pdf"). Lives under /new so it can be
-// compared with / without touching it.
+// /v3: v2's copy and learning path, trimmed to v1's length. Only links to
+// pages that exist ("Baza wiedzy" waits until there is one).
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
-// "#" = page that doesn't exist yet (Baza wiedzy, O szkole, Kontakt, regulamin…).
 const NAV = [
-  { label: "Szkolenia", href: NEW_COURSES_PATH },
-  { label: "Baza wiedzy", href: "#" },
-  { label: "Specjaliści", href: DIRECTORY_PATH },
-  { label: "O szkole", href: "#" },
+  { label: "Szkolenia", href: V3_COURSES_PATH },
+  { label: "O szkole", href: V3_ABOUT_PATH },
+  { label: "Znajdź specjalistę", href: DIRECTORY_PATH },
 ];
 
 const FOOTER = [
-  { label: "Szkolenia", href: NEW_COURSES_PATH },
-  { label: "Baza wiedzy", href: "#" },
-  { label: "Specjaliści", href: DIRECTORY_PATH },
-  { label: "Kontakt", href: "#" },
+  { label: "Szkolenia", href: V3_COURSES_PATH },
+  { label: "O szkole", href: V3_ABOUT_PATH },
+  { label: "Znajdź specjalistę", href: DIRECTORY_PATH },
+  { label: "Kontakt", href: V3_ABOUT_PATH + "#kontakt" },
   { label: "Regulamin", href: "#" },
   { label: "Polityka prywatności", href: "#" },
 ];
 
-export default function NewSiteLayout({ children }: { children: React.ReactNode }) {
+export default function V3Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="s-app s-app--new">
-      <SiteNav links={NAV} homeHref={NEW_BASE} />
+      <SiteNav links={NAV} homeHref={V3_BASE} />
       <main>{children}</main>
       <footer style={{ borderTop: "1px solid var(--m-line)" }}>
         <div className="s-wrap s-footer-new">

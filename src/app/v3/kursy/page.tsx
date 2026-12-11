@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Sample, VideoTeaser } from "@/components/site/blocks";
 import { formatPrice } from "@/lib/site/courses";
-import { LEVELS, NEW_COURSES, newCoursePath, PRACTICAL_TRAININGS } from "@/lib/site/courses-new";
+import { LevelPath, V3ParentBand } from "@/components/site/blocks-v3";
+import { PRACTICAL_TRAININGS } from "@/lib/site/courses-v2";
+import { V3_COURSES as NEW_COURSES, V3_LEVELS as LEVELS, v3CoursePath as newCoursePath } from "@/lib/site/courses-v3";
 
 export const metadata: Metadata = {
   title: "Szkolenia — EasyBaby",
@@ -19,7 +21,7 @@ function LevelHead({ i }: { i: number }) {
   );
 }
 
-export default function NewCoursesPage() {
+export default function V3CoursesPage() {
   const [free, standards] = NEW_COURSES;
   const freeHref = newCoursePath(free.slug);
 
@@ -32,15 +34,9 @@ export default function NewCoursesPage() {
           Kursy online i szkolenia praktyczne. Wybierz poziom, którego potrzebujesz — albo zacznij od bezpłatnego kursu
           wprowadzającego.
         </p>
-        <ol className="s-tags" style={{ listStyle: "none", padding: 0, margin: "6px 0 0" }}>
-          {LEVELS.map((l) => (
-            <li key={l.n}>
-              <a href={"#poziom-" + l.n} className="s-tag s-tag--lg" style={{ textDecoration: "none", color: "var(--m-ink)" }}>
-                {l.n} {l.name}
-              </a>
-            </li>
-          ))}
-        </ol>
+        <div style={{ marginTop: 14 }}>
+          <LevelPath />
+        </div>
       </section>
 
       <section id="poziom-01" className="s-wrap" style={{ paddingBottom: 56 }}>
@@ -55,7 +51,7 @@ export default function NewCoursesPage() {
             <span>Po zaliczeniu: {free.unlocks}</span>
             <div className="s-price">
               <strong>{formatPrice(free.price)}</strong>
-              <Link href={freeHref} className="s-btn s-btn--primary s-btn--md">Rozpocznij bezpłatny kurs →</Link>
+              <Link href={freeHref} className="s-btn s-btn--primary s-btn--md">Rozpocznij bezpłatny kurs</Link>
             </div>
           </div>
         </div>
@@ -80,7 +76,7 @@ export default function NewCoursesPage() {
           <div className="s-card s-card--dashed" style={{ alignItems: "flex-start" }}>
             <span className="s-kicker s-kicker--tight">Wkrótce</span>
             <h3 className="s-h2" style={{ fontSize: 28, lineHeight: 1.15 }}>Miejsce na kolejne kursy</h3>
-            <p style={{ fontSize: 17 }}>Każdy nowy kurs pojawi się na swoim poziomie jako taka sama ramka.</p>
+            <p style={{ fontSize: 17 }}>Kolejne kursy pojawią się na swoim poziomie jako taka sama ramka.</p>
             <Sample />
           </div>
         </div>
@@ -128,9 +124,11 @@ export default function NewCoursesPage() {
             <h2 className="s-h2">Nie tylko noś. Rozumiej.</h2>
             <p style={{ fontSize: 18 }}>Zacznij od bezpłatnego kursu wprowadzającego: {free.contents.toLowerCase()}.</p>
           </div>
-          <Link href={freeHref} className="s-btn s-btn--light">Rozpocznij bezpłatny kurs →</Link>
+          <Link href={freeHref} className="s-btn s-btn--light">Rozpocznij bezpłatny kurs</Link>
         </div>
       </section>
+
+      <V3ParentBand />
     </>
   );
 }

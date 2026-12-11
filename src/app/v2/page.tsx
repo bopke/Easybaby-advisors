@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Sample, VideoTeaser } from "@/components/site/blocks";
-import { NewTeacher } from "@/components/site/blocks-new";
+import { NewTeacher } from "@/components/site/blocks-v2";
 import { DIRECTORY_PATH } from "@/lib/easybaby/advisors";
-import { LEVELS, NEW_COURSES, newCoursePath } from "@/lib/site/courses-new";
+import { LEVELS, NEW_COURSES, newCoursePath } from "@/lib/site/courses-v2";
 
 export const metadata: Metadata = {
   title: "EasyBaby — chustonoszenie jako kompetencja zawodowa",

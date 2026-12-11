@@ -1,4 +1,4 @@
-// Blocks that differ in the /new variant (copy from the content proposal).
+// Blocks that differ in the /v2 variant (copy from the content proposal).
 import { PHOTO_TEACHER } from "./blocks";
 
 export function NewTeacher() {

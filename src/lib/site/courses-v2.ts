@@ -1,10 +1,10 @@
-// Course data for the /new variant of the site: copy from the content proposal
+// Course data for the /v2 variant of the site: copy from the content proposal
 // "EasyBaby_landing_page_propozycja.pdf" (Dec 2026). Same shape as courses.ts so
 // the two variants can be compared side by side; whichever wins replaces the other.
 
 import type { Course } from "./courses";
 
-export const NEW_BASE = "/new";
+export const NEW_BASE = "/v2";
 export const NEW_COURSES_PATH = `${NEW_BASE}/kursy`;
 export const newCoursePath = (slug: string) => `${NEW_COURSES_PATH}/${slug}`;
 

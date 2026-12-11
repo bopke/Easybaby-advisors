@@ -2,28 +2,29 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROFESSIONS, ProfessionTags, Sample, VideoTeaser } from "@/components/site/blocks";
-import { NewTeacher } from "@/components/site/blocks-new";
+import { V3ParentBand, V3Teacher } from "@/components/site/blocks-v3";
 import { formatPrice } from "@/lib/site/courses";
-import { getNewCourse, NEW_COURSES, NEW_COURSES_PATH, newCoursePath, PRACTICAL_TRAININGS } from "@/lib/site/courses-new";
+import { PRACTICAL_TRAININGS } from "@/lib/site/courses-v2";
+import { getV3Course, V3_COURSES, V3_COURSES_PATH, v3CoursePath } from "@/lib/site/courses-v3";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return NEW_COURSES.map((c) => ({ slug: c.slug }));
+  return V3_COURSES.map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const course = getNewCourse((await params).slug);
+  const course = getV3Course((await params).slug);
   return course ? { title: `${course.title} — EasyBaby`, description: course.lead } : {};
 }
 
-export default async function NewCoursePage({ params }: Props) {
-  const course = getNewCourse((await params).slug);
+export default async function V3CoursePage({ params }: Props) {
+  const course = getV3Course((await params).slug);
   if (!course) notFound();
 
   const free = course.price === 0;
-  const part1 = NEW_COURSES[0];
-  const part2 = NEW_COURSES[1];
+  const part1 = V3_COURSES[0];
+  const part2 = V3_COURSES[1];
   const isPart1 = course.slug === part1.slug;
 
   return (
@@ -31,7 +32,7 @@ export default async function NewCoursePage({ params }: Props) {
       <section className="s-wrap" style={{ paddingTop: 24, paddingBottom: 64, display: "flex", flexDirection: "column", gap: 28 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 14, alignItems: "flex-start" }}>
           <nav aria-label="Okruszki" style={{ fontSize: 15 }}>
-            <Link href={NEW_COURSES_PATH}>Szkolenia</Link> / {course.shortTitle}
+            <Link href={V3_COURSES_PATH}>Szkolenia</Link> / {course.shortTitle}
           </nav>
           <span className="s-kicker">
             {course.stage} · {free ? "kurs bezpłatny" : "kurs online"}
@@ -135,7 +136,7 @@ export default async function NewCoursePage({ params }: Props) {
           <div className="s-grid3">
             <div className="s-card" style={{ padding: 28, gap: 10 }}>
               <span className="s-kicker s-kicker--tight">Od razu</span>
-              <strong style={{ fontSize: 22, lineHeight: 1.2 }}>{isPart1 ? "Certyfikat i wpis na listę specjalistów" : "Certyfikat ukończenia"}</strong>
+              <strong style={{ fontSize: 22, lineHeight: 1.2 }}>{isPart1 ? "Wpis na listę specjalistów EasyBaby" : "Certyfikat ukończenia"}</strong>
               <span>
                 {isPart1
                   ? "Rodzice znajdą Cię jako specjalistę przyjaznego chustonoszeniu."
@@ -147,47 +148,28 @@ export default async function NewCoursePage({ params }: Props) {
                 <span className="s-kicker s-kicker--tight">Poziom 2 · Zrozum · {formatPrice(part2.price)}</span>
                 <strong style={{ fontSize: 22, lineHeight: 1.2 }}>{part2.title}</strong>
                 <span style={{ flex: 1 }}>Anatomia, biomechanika i bezpieczeństwo, również online.</span>
-                <Link href={newCoursePath(part2.slug)} className="s-blue">Zobacz kurs</Link>
+                <Link href={v3CoursePath(part2.slug)} className="s-blue">Zobacz kurs</Link>
               </div>
             ) : (
               <div className="s-card" style={{ padding: 28, gap: 10 }}>
                 <span className="s-kicker s-kicker--tight">Brakuje poziomu 1? · bezpłatnie</span>
                 <strong style={{ fontSize: 22, lineHeight: 1.2 }}>{part1.title}</strong>
                 <span style={{ flex: 1 }}>Kurs wprowadzający, 30 minut online.</span>
-                <Link href={newCoursePath(part1.slug)} className="s-blue">Zobacz kurs</Link>
+                <Link href={v3CoursePath(part1.slug)} className="s-blue">Zobacz kurs</Link>
               </div>
             )}
             <div className="s-card s-card--dashed s-card--dashed-blue" style={{ padding: 28, gap: 10, justifyContent: "flex-start" }}>
               <span className="s-kicker s-kicker--tight">Poziom 3 · Naucz się stosować</span>
               <strong style={{ fontSize: 22, lineHeight: 1.2 }}>Szkolenia praktyczne</strong>
               <span>{PRACTICAL_TRAININGS.join(", ")}.</span>
-              <Link href={NEW_COURSES_PATH + "#praktyczne"} className="s-blue">Zobacz szkolenia</Link>
+              <Link href={V3_COURSES_PATH + "#praktyczne"} className="s-blue">Zobacz szkolenia</Link>
             </div>
           </div>
         </div>
       </section>
 
       <section className="s-sec s-wrap">
-        <NewTeacher />
-      </section>
-
-      <section className="s-wrap" style={{ paddingBottom: 64 }}>
-        <div className="s-tags" style={{ gap: 14, marginBottom: 28 }}>
-          <h2 className="s-h2">Opinie uczestników szkoleń Izabeli Banach</h2>
-          <Sample>opinie przykładowe, do podmiany</Sample>
-        </div>
-        <div className="s-grid3">
-          {[1, 2, 3].map((i) => (
-            <figure key={i} className="s-card s-card--line" style={{ margin: 0, padding: 26, gap: 14 }}>
-              <blockquote style={{ margin: 0, fontSize: 17, flex: 1 }}>„Tu pojawi się prawdziwa opinia uczestniczki szkolenia.”</blockquote>
-              <figcaption style={{ fontSize: 15 }}>
-                <strong style={{ fontSize: 15 }}>Imię</strong>, zawód
-                <br />
-                nazwa szkolenia
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <V3Teacher />
       </section>
 
       <section className="s-wrap s-split" style={{ paddingBottom: 64 }}>
@@ -215,6 +197,8 @@ export default async function NewCoursePage({ params }: Props) {
           <a href="#" className="s-btn s-btn--primary">{course.cta}</a>
         </div>
       </section>
+
+      <V3ParentBand />
     </>
   );
 }
